@@ -1,0 +1,93 @@
+
+.boxes-section {
+  display: flex;
+  gap: 24px;
+  margin: 32px auto;
+  padding: 0 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1100px;
+}
+
+/* lager 3 bokser for de forskjellige valgene, hver boks har bilde og tekst */
+
+.box {
+  flex: 1;
+  min-width: 250px;
+  max-width: 300px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* bilde styles for de 3 boksene på toppen, fordi jeg må passe dem inni boksene */
+
+.box img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* paragraf i boksen, bruker open sans siden det ikke er en tittel */
+.box p {
+  padding: 16px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1f2937;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+/* form dropdown styling */
+#contactForm select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  background: white;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+#contactForm select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* gjør sånn at siden ser bra ut universalt, f.eks telefon, nettbrett, og pc. men tmd  */
+@media (max-width: 900px) {
+  .boxes-section {
+    gap: 16px;
+  }
+  
+  .box {
+    min-width: 200px;
+    max-width: 250px;
+  }
+  
+  .box img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 640px) {
+  .boxes-section {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .box {
+    max-width: 100%;
+  }
+  
+  .box img {
+    height: 180px;
+  }
+}

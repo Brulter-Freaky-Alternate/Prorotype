@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="booking.css">
+    <title>Booking - Arctic Explorers</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="left-space"></div>
+            <nav class="nav">
+                <a href="activities.html">Activities</a>
+                <a href="Lodging.html">Lodging</a>
+                <div class="logo">
+                    <img src="logo.png" alt="Lodging Logo" class="brand">
+                </div>
+                <a href="about.html">About us</a>
+                <a href="Booking.html">Booking</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div style="max-width: 1100px; margin: 0 auto; padding: 0 16px;">
+            <h2>Book Your Arctic Adventure</h2>
+        </div>
+        
+        <div class="boxes-section">
+            <div class="box">
+                <img src="wildlife.jpg" alt="Wildlife">
+                <p>lorem ipsum</p>
+            </div>
+            <div class="box">
+                <img src="adventure.jpg" alt="Adventure">
+                <p>lorem ipsum</p>
+            </div>
+            <div class="box">
+                <img src="relaxation.jpg" alt="Relaxation">
+                <p>lorem ipsum</p>
+            </div>
+        </div>
+        
+        <div style="max-width: 1100px; margin: 0 auto; padding: 0 16px;">
+            <form id="contactForm">
+                <label for="activityType">Choose Activity:</label>
+                <select id="activityType" name="activityType" required>
+                    <option value="">Select an option</option>
+                    <option value="Wildlife">Wildlife Tour</option>
+                    <option value="Adventure">Adventure Expedition</option>
+                    <option value="Relaxation">Relaxation Retreat</option>
+                    <option value="Custom">Custom Package</option>
+                </select>
+
+                <label for="userMessage">Full Name:</label>
+                <textarea id="userMessage" name="userMessage" rows="4" required></textarea>
+                
+                <label for="participants">Number of Participants:</label>
+                <input type="number" id="participants" name="participants" min="1" max="100" required>
+                
+                <label for="dates">Preferred Dates:</label>
+                <input type="text" id="dates" name="dates" placeholder="e.g., December 20-25" required>
+                
+                <label for="userEmail">Your Email:</label>
+                <input type="email" id="userEmail" name="userEmail" required>
+                
+                <label for="userMessage">Notes:</label>
+                <textarea id="userMessage" name="userMessage" rows="4" required></textarea>
+                
+                <button type="submit">Send Booking Request</button>
+            </form>
+            
+            <div id="formStatus"></div>
+        </div>
+    </main>
+
+    <!-- footer for the page -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 Arctic Explorers</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const activityType = document.getElementById('activityType').value;
+            const participants = document.getElementById('participants').value;
+            const dates = document.getElementById('dates').value;
+            const email = document.getElementById('userEmail').value;
+            const message = document.getElementById('userMessage').value;
+            const webhookUrl = "https://discord.com/api/webhooks/1408414141470998528/y2dIi2EAEwRLPnjoR7FbWKYI5WdnurHCBcSdRKlHispK1hWXVl2Ho9IaDxu3LicVmt9_";
+
+            const bookingMessage = `🎿 **New Booking Request**
+**Activity:** ${activityType}
+**Participants:** ${participants}
+**Preferred Dates:** ${dates}
+**Email:** ${email}
+**Special Requests:** ${message}`;
+
+            fetch(webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    content: bookingMessage
+                })
+            })
+            .then(res => {
+                if (res.ok) {
+                    document.getElementById('formStatus').textContent = "Booking request sent successfully!";
+                    document.getElementById('formStatus').style.color = "#16a34a";
+                } else {
+                    document.getElementById('formStatus').textContent = "Error sending booking request";
+                    document.getElementById('formStatus').style.color = "#dc2626";
+                }
+            })
+            .catch(() => {
+                document.getElementById('formStatus').textContent = "Error sending booking request";
+                document.getElementById('formStatus').style.color = "#dc2626";
+            });
+
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html>
